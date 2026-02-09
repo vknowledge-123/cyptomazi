@@ -1,0 +1,15 @@
+[project]
+name = "binance-algo-dashboard"
+version = "0.1.0"
+description = "FastAPI dashboard for Binance USDⓈ-M perpetual futures ladder simulation."
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "httpx>=0.27",
+  "websockets>=12.0",
+  "jinja2>=3.1",
+  "python-multipart>=0.0.9",
+  "pydantic>=2.7",
+]
+

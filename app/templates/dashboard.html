@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Futures Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="header">
+        <div>
+          <div class="title">Futures Dashboard</div>
+          <div class="subtitle">USDⓈ-M Perpetuals • Movers • Positions • Risk</div>
+        </div>
+        <div class="pill" id="wsState">Connecting…</div>
+      </header>
+
+      <div class="grid">
+        <section class="card">
+          <div class="cardTitle">Session</div>
+          <form id="sessionForm" class="form">
+            <label>
+              <div class="label">API Key</div>
+              <input id="apiKey" type="password" autocomplete="off" placeholder="Enter API key" />
+            </label>
+            <label>
+              <div class="label">Secret Key</div>
+              <input id="apiSecret" type="password" autocomplete="off" placeholder="Enter secret" />
+            </label>
+            <button class="btn" type="submit">Start Session</button>
+            <div class="hint" id="sessionHint"></div>
+            <div class="hint">Note: this dashboard uses public market data; API keys aren't required unless you add private/account features.</div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="cardTitle">Controls</div>
+          <form id="configForm" class="form form2">
+            <label>
+              <div class="label">Base Notional (USDT)</div>
+              <input id="baseNotional" type="number" step="0.1" min="1" />
+            </label>
+            <label>
+              <div class="label">Leverage</div>
+              <input id="leverage" type="number" step="0.5" min="1" max="50" />
+            </label>
+            <label>
+              <div class="label">Entry Step (%)</div>
+              <input id="stepPct" type="number" step="0.05" min="0.05" />
+            </label>
+            <label>
+              <div class="label">Trailing Stop (%)</div>
+              <input id="tslPct" type="number" step="0.1" min="0.1" />
+            </label>
+            <label>
+              <div class="label">Target 1 (%)</div>
+              <input id="t1Pct" type="number" step="0.1" min="0.1" />
+            </label>
+            <label>
+              <div class="label">Target 2 (%)</div>
+              <input id="t2Pct" type="number" step="0.1" min="0.1" />
+            </label>
+            <button class="btn" type="submit">Apply</button>
+            <div class="hint">Applies to new ladders and next phases.</div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="cardTitle">Account</div>
+          <div class="kpis">
+            <div class="kpi">
+              <div class="k">Equity</div>
+              <div class="v" id="equity">—</div>
+            </div>
+            <div class="kpi">
+              <div class="k">Used Margin</div>
+              <div class="v" id="usedMargin">—</div>
+            </div>
+            <div class="kpi">
+              <div class="k">Free Margin</div>
+              <div class="v" id="freeMargin">—</div>
+            </div>
+            <div class="kpi">
+              <div class="k">Unrealized P&L</div>
+              <div class="v" id="uPnl">—</div>
+            </div>
+            <div class="kpi">
+              <div class="k">Realized P&L</div>
+              <div class="v" id="rPnl">—</div>
+            </div>
+            <div class="kpi">
+              <div class="k">Global P&L</div>
+              <div class="v" id="gPnl">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card span2">
+          <div class="cardTitle">Top Movers (4h)</div>
+          <div class="tables">
+            <div>
+              <div class="tableTitle">Top 5 Gainers</div>
+              <table class="table" id="gainers"></table>
+            </div>
+            <div>
+              <div class="tableTitle">Top 5 Losers</div>
+              <table class="table" id="losers"></table>
+            </div>
+          </div>
+          <div class="hint" id="moversTs"></div>
+        </section>
+
+        <section class="card span3">
+          <div class="cardTitle">Open Ladders / Positions</div>
+          <table class="table" id="ladders"></table>
+          <div class="hint">Square off closes the ladder immediately.</div>
+        </section>
+      </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
